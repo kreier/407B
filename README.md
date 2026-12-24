@@ -1,5 +1,8 @@
 # 407B
 
+![GitHub License](https://img.shields.io/github/license/kreier/407B)
+![GitHub Release](https://img.shields.io/github/v/release/kreier/407B)
+
 Exhibition of electronic experiments in front of Science Room 407B @ AISVN. You find the following projects displayed on acrylic glass to visualize applications for small computer and IoT.
 
 ## RFID
