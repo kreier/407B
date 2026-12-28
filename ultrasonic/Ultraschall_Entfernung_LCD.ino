@@ -43,5 +43,5 @@ void loop()  // Loop für die Messung der Werte, läuft endlos
    lcd.setCursor(0,3);
    lcd.print("Ping: ");
    lcd.print(DistanceCm); 
-   lcd.println(" cm  ");  
+   lcd.print(" cm  ");  
 }

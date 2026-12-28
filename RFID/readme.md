@@ -1,21 +1,26 @@
 # RFID 125 kHz Reader with 1602 display
 
-<img src="https://github.com/kreier/rfid/blob/main/docs/IMG_7965.jpg" width="55%">
+<img src="https://raw.githubusercontent.com/kreier/rfid/main/docs/IMG_7965.jpg" width="55%">
 
 RFID reader for 125 kHz with 1602 display on Arduino. This is how our setup at the American International School Vietnam looks like:
 
-<img src="https://github.com/kreier/rfid/blob/main/docs/IMG_7966.jpg" width="45%"> <img src="https://github.com/kreier/rfid/blob/main/docs/image/IMG_7968.jpg" width="45%">
+<img src="https://raw.githubusercontent.com/kreier/rfid/main/docs/IMG_7966.jpg" width="45%"> <img src="https://raw.githubusercontent.com/kreier/rfid/main/docs/image/IMG_7968.jpg" width="45%">
 
 ### The display encourages you to ...
 
-<img src="https://github.com/kreier/rfid/blob/main/docs/display.jpg" width="45%">
+<img src="https://raw.githubusercontent.com/kreier/rfid/main/docs/display.jpg" width="45%">
 
 And that's all the Arduino behind it. Next time we use plexiglas to be more transparent :)
-<img src="https://github.com/kreier/rfid/blob/main/docs/backside.jpg" width="45%">
+<img src="https://raw.githubusercontent.com/kreier/rfid/main/docs/backside.jpg" width="45%">
 
 
-Find the code here:
-(https://github.com/kreier/rfid/blob/main/arduino/rfid-125.ino)
+Find the latest code in [`kreier/rfid`](https://github.com/kreier/rfid/blob/main/arduino/rfid-125.ino) or use the local sketches in this folder:
+
+- [`RFID_AISVN5.ino`](RFID_AISVN5.ino) — basic reader with progress bar
+- [`RFID_AISVN6.ino`](RFID_AISVN6.ino) — adds uptime display
+- [`RFID_AISVN7.ino`](RFID_AISVN7.ino) — multiple tags and improved serial buffer drain
+- [`nametag_aisvn.ino`](nametag_aisvn.ino) — nametag display variant
+- [`uptime.ino`](uptime.ino) — standalone rollover-safe uptime helper
 
 ## Materials
 
@@ -30,17 +35,14 @@ All materials were ordered at [CỬA HÀNG IC ĐÂY RỒI](https://icdayroi.com/
 ## Building steps
 
 * Connect the RFID kit to the Arduino, as well as the 1602 with the I2C adapter and 4 wires
-* Connections according to __link will follow__
-* Upload the software found in the link above. Don't forget the library for the hd44780 controller and the hd44780_I2C expansion set. Files are located under library.
+* Upload one of the sketches listed above. Don't forget the library for the `hd44780` controller and the `hd44780_I2Cexp` expansion class.
 
 Got to [the wiki](https://github.com/kreier/rfid-125/wiki) for further details. We work on a new RTL-SDR to visualize the communication between the cards on the 125 kHz and 13.56 MHz frequency.
 
 ## Old pictures from 2018
 
-![RFID reader](image/window.jpg)
-
 The display encourages you to ...
-![](https://github.com/kreier/rfid/blob/main/docs/display.jpg)
+![](https://raw.githubusercontent.com/kreier/rfid/main/docs/display.jpg)
 
 And that's all the Arduino behind it. Next time we use plexiglas to be more transparent :)
-![](https://github.com/kreier/rfid-125/blob/master/image/backside.jpg)
+![](https://raw.githubusercontent.com/kreier/rfid/main/docs/backside.jpg)

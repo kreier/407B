@@ -42,11 +42,11 @@ void uptime() {
   if( millis() - time > 60000 ) { // a minute has passed!
     time = millis();
     minutes++;
-    if( minutes > 60) {
+    if( minutes >= 60) {
       minutes = 0;
       hours++;
     }
-    if( hours > 24) {
+    if( hours >= 24) {
       hours = 0;
       days++;
     }
@@ -60,13 +60,13 @@ void uptime() {
     lcd.print("min   ");
     show_uptime = true;
   }
-  if( millis() - time < 0 ) { // rollover happened after unsigned long 4294967295 milliseconds = 49.71 days
+  if( millis() < time ) { // rollover happened after unsigned long 4294967295 milliseconds = 49.71 days
     time = millis();
   }
-  if(( millis() - time > 2500 ) && show_uptime == true) { // uptime shown for 1.5 seconds
+  if(( millis() - time > 2500 ) && show_uptime == true) { // uptime shown for 2.5 seconds
     show_uptime = false;
     lcd.setCursor(0,0);
-    lcd.print("Place your IDtag");
+    lcd.print("uptime              ");
   }
 }
 

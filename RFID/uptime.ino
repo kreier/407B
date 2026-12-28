@@ -9,7 +9,7 @@ String uptime() {
     rollover++;
     time_ms = millis();
   }
-  runtime = 4294967*rollover + time_ms/1000; // divided by 1000 since runtime is seconds and time_ms is milliseconds
+  runtime = 4294967UL * rollover + time_ms / 1000; // divided by 1000 since runtime is seconds and time_ms is milliseconds
   long  days = runtime / 86400;
   long hours = (runtime - days*86400) / 3600;
   int minutes = (runtime - days*86400 - hours*3600) / 60;

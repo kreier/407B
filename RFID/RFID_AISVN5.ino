@@ -74,7 +74,7 @@ void readTags()
       data1 = RFID.read();
       newtag[z] = data1;
     }
-    RFID.flush(); // stops multiple reads
+    while(RFID.read() != -1) { }   // prevent double readings
 
     // do the tags match up?
     checkmytags();
@@ -93,7 +93,7 @@ void readTags()
     digitalWrite(LED, LOW);
     lcd.setCursor(0,0);
     lcd.print("Place your IDtag");
-    RFID.flush(); // stops multiple reads    
+    while(RFID.read() != -1) { }   // prevent double readings    
     ok = -1;
   }
   else if (ok == 0) // if we didn't have a match
@@ -115,7 +115,7 @@ void readTags()
     }           
     lcd.setCursor(0,0);
     lcd.print("Place your IDtag");
-    RFID.flush(); // stops multiple reads
+    while(RFID.read() != -1) { }   // prevent double readings
     ok = -1;
   }
 }

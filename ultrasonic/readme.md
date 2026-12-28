@@ -1,10 +1,12 @@
 # Ultrasonic distance sensor
 
-We can use a 40 kHz transducer and reciever to create an inaudible sound that will be reflected by an object in the path, and deduct from the time traveled how big the distance is.
+We can use a 40 kHz transducer and receiver to create an inaudible sound that will be reflected by an object in the path, and deduce the distance from the travel time.
 
 ![Setup 2026](2026-10-05a.jpg)
 
-The code is
+![Overview 2026](2026-10-05.jpg)
+
+The code (see [`ultrasonic_lcd2004_en.ino`](ultrasonic_lcd2004_en.ino)) is:
 
 ``` c
 // 2019-10-25 https://github.com/kreier/407B/blob/master/ultrasonic/ultrasonic_lcd2004_en.ino
@@ -28,11 +30,11 @@ int DistanceCm;
 unsigned long time; // runs over after 4294967295 milliseconds or 49days 17:02:47.295
 unsigned long runtime; // seconds this system actually runs
 int rollover = 0;
-int days    = 0;
-int hours   = 0;
+long days = 0;
+long hours = 0; // if int it causes an overflow after 32768/3600 = 9.1 hours
 int minutes = 0;
 int seconds = 0;
-char block = 255;
+uint8_t block = 255;
 uint32_t counter = 0;
 
 NewPing sonar(TRIGGER_PIN, ECHO_PIN, MAX_DISTANCE);
@@ -58,11 +60,11 @@ void setup()
 }
 
 void uptime() {
-  if( millis() - time < 0 ) { // rollover happened after unsigned long 4294967295 milliseconds = 49.71 days
+  if( millis() < time ) { // rollover happened after unsigned long 4294967295 milliseconds = 49.71 days
     time = millis();
     rollover++;
   }
-  runtime = 4294967*rollover + time/1000;
+  runtime = 4294967UL * rollover + time / 1000;
   //lcd.setCursor(0,1);
   //lcd.print(runtime);
   //lcd.print("  ");

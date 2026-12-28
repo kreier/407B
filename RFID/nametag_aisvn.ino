@@ -10,10 +10,11 @@ int ok = -1;
 int LED = 13;
 int y = 0;
 
-int tag1[14] = {2,48,49,48,70,65,66,49,70,52,50,70,55,3}; //mk
-int tag2[14] = {2,50,49,48,48,50,52,53,69,56,68,68,53,3}; //pl
-int tag3[14] = {2,3}; // Katie - FAT POTATO
-int tag4[14] = {2,3}; // Luke - Grandmaster of Procrastination
+// Example tag IDs - replace with your own 14-byte RDM6300 tag readings
+int tag1[14] = {2,48,49,48,70,65,66,49,70,52,50,70,55,3}; // User 1 (MakerSpace)
+int tag2[14] = {2,48,48,48,48,48,48,48,48,48,48,48,49,3}; // User 2 (placeholder)
+int tag3[14] = {2,48,48,48,48,48,48,48,48,48,48,48,50,3}; // User 3 (placeholder)
+int tag4[14] = {2,48,48,48,48,48,48,48,48,48,48,48,51,3}; // User 4 (placeholder)
 int newtag[14] = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0}; // used for read comparisons
 
 hd44780_I2Cexp lcd; // declare lcd object: auto locate & config display for hd44780 chip
@@ -59,6 +60,8 @@ void checkmytags() // compares each tag against the tag just read
   // -1 is no read attempt made
   if (comparetag(newtag, tag1) == true) { ok = 1; }
   if (comparetag(newtag, tag2) == true) { ok = 2; }
+  if (comparetag(newtag, tag3) == true) { ok = 3; }
+  if (comparetag(newtag, tag4) == true) { ok = 4; }
 }
 
 void readTags()
@@ -97,21 +100,21 @@ void readTags()
     }
     if (ok == 2) {
       lcd.setCursor(0, 0);
-      lcd.print("   Le  Nguyen   ");
+      lcd.print("     User 2     ");
       lcd.setCursor(0, 1);
-      lcd.print("  Xuan Phuong   ");
+      lcd.print("    Welcome!    ");
     }
     if (ok == 3) {
       lcd.setCursor(0, 0);
-      lcd.print("       FAT      ");
+      lcd.print("     User 3     ");
       lcd.setCursor(0, 1);
-      lcd.print("      POTATO    ");
+      lcd.print("    Welcome!    ");
     }
     if (ok == 4) {
       lcd.setCursor(0, 0);
-      lcd.print(" Grandmaster of ");
+      lcd.print("     User 4     ");
       lcd.setCursor(0, 1);
-      lcd.print("Procrastination ");
+      lcd.print("    Welcome!    ");
     }
     delay(2000); 
     digitalWrite(LED, LOW);
@@ -157,5 +160,5 @@ void loop()
   lcd.print(" *");
   y++;
   delay(100);
-  if( y > 16 ) y = 0 ;
+  if( y > 15 ) y = 0 ;
 }

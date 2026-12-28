@@ -20,7 +20,7 @@ long days = 0;
 long hours = 0; // if int it causes an overflow after 32768/3600 = 9.1 hours
 int minutes = 0;
 int seconds = 0;
-char block = 255;
+uint8_t block = 255;
 
 NewPing sonar(TRIGGER_PIN, ECHO_PIN, MAX_DISTANCE);
 
@@ -49,7 +49,7 @@ void uptime() {
     time = millis();
     rollover++;
   }
-  runtime = 4294967*rollover + time/1000;
+  runtime = 4294967UL * rollover + time / 1000;
   //lcd.setCursor(0,1);
   //lcd.print(runtime);
   //lcd.print("  ");
@@ -76,7 +76,7 @@ void distance() {
    lcd.print("Ping: ");
    lcd.print(DistanceIn);  // converts ping time to distance and writes to serial 
                            // (0 = outside set distance range, no ping echo)
-   lcd.print(" in ");
+   lcd.print(" in   ");
   
    //delay(100);  waits 100 milliseconds between pings. 29 milliseconds is the shortest delay between 2 pings
    DistanceCm = sonar.ping_cm(); // 10 pings per second
